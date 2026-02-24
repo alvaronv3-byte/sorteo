@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ZARA | SORTEO EXCLUSIVO</title>
+    <!-- ESTILO ZARA + FORMULARIO + RASCA -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #1a1a1a;
+            line-height: 1.4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ----- HEADER ZARA COMPACT MÓVIL ----- */
+        .zara-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e9e9e9;
+            padding: 0 20px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .zara-logo {
+            font-size: 22px;
+            font-weight: 450;
+            letter-spacing: 2px;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .zara-nav {
+            display: flex;
+            gap: 18px;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            color: #222;
+            text-transform: uppercase;
+        }
+
+        .zara-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            color: #222;
+            text-transform: uppercase;
+        }
+
+        /* ----- CONTENEDOR PRINCIPAL MÓVIL ----- */
+        .main-container {
+            padding: 20px 15px 30px;
+            flex: 1;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta principal */
+        .card-premium {
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03), 0 2px 5px rgba(0, 0, 0, 0.02);
+            padding: 25px 18px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 350;
+            letter-spacing: 1px;
+            color: #000;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subhead {
+            font-size: 13px;
+            color: #5a5a5a;
+            margin-bottom: 20px;
+            font-weight: 350;
+            border-bottom: 1px solid #ececec;
+            padding-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ----- FORMULARIO MÓVIL ----- */
+        .form-zara {
+            background-color: #fcfcfc;
+            padding: 18px 15px;
+            margin-bottom: 25px;
+            border: 1px solid #ebebeb;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            color: #3d3d3d;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dbdbdb;
+            background-color: #ffffff;
+            font-size: 15px;
+            color: #1f1f1f;
+            border-radius: 0;
+            -webkit-appearance: none;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #888;
+        }
+
+        /* Botón enviar formulario */
+        .btn-enviar {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 16px 30px;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+            border-radius: 0;
+            margin-top: 5px;
+        }
+
+        .btn-enviar:hover {
+            background-color: #252525;
+        }
+
+        /* ----- SECCIÓN RASCA (oculta al inicio) ----- */
+        .rasca-container {
+            margin: 25px 0 15px;
+            border-top: 1px solid #ececec;
+            padding-top: 25px;
+            display: none; /* Oculto hasta enviar formulario */
+        }
+
+        .rasca-titulo {
+            font-size: 16px;
+            font-weight: 350;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #2b2b2b;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Tarjeta de rascar - ALTA PARA FOTOS ALARGADAS */
+        .scratch-card {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 600px; /* Más altura para fotos de 2304px */
+            margin: 0 auto 15px;
+            background-color: #eaeaea;
+            border: 1px solid #d4d4d4;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        /* Capa inferior: FOTO OCUPA TODO */
+        .prize-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f0f0f0;
+            z-index: 1;
+        }
+
+        /* FOTO QUE OCUPA EL 100% DE LA TARJETA */
+        .prize-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cubre todo el espacio sin deformar */
+            object-position: center;
+            display: block;
+        }
+
+        /* TEXTO SUPERPUESTO EN LA FOTO */
+        .prize-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 15px 25px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+            color: white;
+            text-align: center;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .premio-grande {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+        }
+
+        .premio-detalle {
+            font-size: 22px;
+            font-weight: 400;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+        }
+
+        /* Capa superior: la capa plateada que se rasca (canvas) */
+        .scratch-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            cursor: grab;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            pointer-events: none;
+        }
+
+        .scratch-instruction {
+            text-align: center;
+            font-size: 14px;
+            color: #7a7a7a;
+            margin: 5px 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Botón GENERAR PREMIO */
+        .btn-zara {
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 16px 30px;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+            max-width: 280px;
+            border-radius: 0;
+            margin: 10px auto;
+            display: block;
+        }
+
+        .btn-zara:hover {
+            background-color: #252525;
+        }
+
+        .final-message {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #d4af37;
+            font-size: 18px;
+            text-align: center;
+            color: #2b5e2b;
+            border: 1px solid #e2e2e2;
+        }
+
+        .detalle-broma {
+            font-size: 11px;
+            color: #9e9e9e;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* Footer ZARA */
+        .zara-footer {
+            background-color: #ffffff;
+            border-top: 1px solid #eaeaea;
+            padding: 20px 15px 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #7b7b7b;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #5a5a5a;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .copyright {
+            font-size: 10px;
+        }
+
+        .secure-badge {
+            margin-top: 8px;
+            font-size: 10px;
+            color: #8f8f8f;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER ZARA MÓVIL -->
+    <header class="zara-header">
+        <a href="#" class="zara-logo">ZARA</a>
+        <div class="zara-nav">
+            <span>MUJER</span>
+            <span>HOMBRE</span>
+        </div>
+        <div class="zara-icons">
+            <span>🔍</span>
+            <span>👜</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="card-premium">
+            <h1>SORTEO VIP</h1>
+            <div class="subhead">Edición limitada · Rasca y gana</div>
+
+            <!-- FORMULARIO (visible al inicio) -->
+            <div class="form-zara" id="formulario">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" placeholder="Ej: Carlos" value="" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellidos">Apellidos</label>
+                        <input type="text" id="apellidos" placeholder="Ej: Rodríguez" value="" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="tucorreo@ejemplo.com" value="" required>
+                    </div>
+                </div>
+                <button class="btn-enviar" id="enviarBtn">ENVIAR Y PARTICIPAR</button>
+            </div>
+
+            <!-- SECCIÓN RASCA (oculta hasta enviar) -->
+            <div class="rasca-container" id="rascaContainer">
+                <div class="rasca-titulo">TARJETA PREMIUM · RASCA AQUÍ</div>
+
+                <!-- Tarjeta de rascar -->
+                <div class="scratch-card" id="scratchCard">
+                    <!-- CAPA INFERIOR: FOTO OCUPA TODO + TEXTO SUPERPUESTO -->
+                    <div class="prize-layer">
+                        <!-- ⬇️⬇️⬇️ ¡CAMBIA EL NOMBRE DE LA FOTO AQUÍ! ⬇️⬇️⬇️ -->
+                        <!-- Pon el nombre exacto de tu foto (ej: "pepe.jpg", "amigo.png") -->
+                        <img class="prize-photo" id="fotoPremio" src="amigo.jpg" 
+                             alt="Foto ganador" 
+                             onerror="this.src='https://via.placeholder.com/340x600?text=+NO+ENCONTRE+LA+FOTO+';">
+                        <!-- ⬆️⬆️⬆️ CAMBIA "amigo.jpg" por el nombre de tu foto ⬆️⬆️⬆️ -->
+                        
+                        <!-- TEXTO SUPERPUESTO EN LA PARTE INFERIOR -->
+                        <div class="prize-overlay">
+                            <div class="premio-grande">🍾 ¡ENHORABUENA!</div>
+                            <div class="premio-detalle">Has ganado un licor Paqui</div>
+                        </div>
+                    </div>
+
+                    <!-- CAPA SUPERIOR: LA QUE SE RASCA (canvas) -->
+                    <div class="scratch-layer" id="scratchLayer"></div>
+                </div>
+
+                <div class="scratch-instruction" id="scratchHint">👆 Usa el dedo para rascar la tarjeta</div>
+                
+                <!-- BOTÓN GENERAR PREMIO (resetea el rascado) -->
+                <button class="btn-zara" id="resetBtn">GENERAR PREMIO</button>
+
+                <!-- Mensaje final -->
+                <div class="final-message" id="finalMsg">
+                    Rasca la tarjeta para descubrir tu premio
+                </div>
+                <div class="detalle-broma">* Promoción especial para clientes seleccionados</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="zara-footer">
+        <div class="footer-links">
+            <a href="#">AYUDA</a>
+            <a href="#">ENVÍOS</a>
+            <a href="#">PRIVACIDAD</a>
+        </div>
+        <div class="copyright">© ZARA 2026 · Sorteo exclusivo</div>
+        <div class="secure-badge">🔒 Simulación con fines lúdicos</div>
+    </footer>
+
+    <script>
+        (function() {
+            // ----- MOSTRAR RASCA AL ENVIAR FORMULARIO -----
+            const formulario = document.getElementById('formulario');
+            const rascaContainer = document.getElementById('rascaContainer');
+            const enviarBtn = document.getElementById('enviarBtn');
+            
+            enviarBtn.addEventListener('click', function(e) {
+                // Prevenir envío real del formulario
+                e.preventDefault();
+                
+                // Comprobar que los campos no estén vacíos (opcional)
+                const nombre = document.getElementById('nombre').value.trim();
+                const apellidos = document.getElementById('apellidos').value.trim();
+                const email = document.getElementById('email').value.trim();
+                
+                if (nombre === '' || apellidos === '' || email === '') {
+                    alert('Por favor, completa todos los campos para participar');
+                    return;
+                }
+                
+                // Ocultar formulario y mostrar rasca
+                formulario.style.display = 'none';
+                rascaContainer.style.display = 'block';
+            });
+
+            // ----- EFECTO RASCA MÓVIL -----
+            const scratchLayer = document.getElementById('scratchLayer');
+            const scratchCard = document.getElementById('scratchCard');
+            const hint = document.getElementById('scratchHint');
+            const resetBtn = document.getElementById('resetBtn');
+            const finalMsg = document.getElementById('finalMsg');
+            
+            // Canvas para rascar
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Dimensiones (se ajustan al contenedor)
+            let width, height;
+            let isDrawing = false;
+            let lastX, lastY;
+            
+            // Configurar canvas
+            function resizeCanvas() {
+                const rect = scratchCard.getBoundingClientRect();
+                width = rect.width;
+                height = rect.height;
+                
+                canvas.width = width;
+                canvas.height = height;
+                
+                // Dibujar capa plateada
+                ctx.fillStyle = '#C0C0C0';
+                ctx.fillRect(0, 0, width, height);
+                
+                // Añadir textura de rayado
+                ctx.fillStyle = '#A0A0A0';
+                for (let i = 0; i < 200; i++) {
+                    ctx.beginPath();
+                    ctx.arc(Math.random() * width, Math.random() * height, 1 + Math.random() * 3, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(160,160,160,${0.3+Math.random()*0.3})`;
+                    ctx.fill();
+                }
+                
+                // Añadir texto "RASCA AQUÍ"
+                ctx.font = 'bold 20px Helvetica, Arial, sans-serif';
+                ctx.fillStyle = '#404040';
+                ctx.textAlign = 'center';
+                ctx.fillText('RASCA', width/2, height/2 - 20);
+                ctx.fillText('AQUÍ', width/2, height/2 + 25);
+                
+                ctx.lineWidth = 35;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.globalCompositeOperation = 'destination-out';
+            }
+            
+            scratchLayer.appendChild(canvas);
+            
+            function getTouchPos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const touch = e.touches[0];
+                return {
+                    x: touch.clientX - rect.left,
+                    y: touch.clientY - rect.top
+                };
+            }
+            
+            function startDrawing(e) {
+                e.preventDefault();
+                isDrawing = true;
+                const pos = getTouchPos(e);
+                lastX = pos.x;
+                lastY = pos.y;
+            }
+            
+            function draw(e) {
+                e.preventDefault();
+                if (!isDrawing) return;
+                
+                const pos = getTouchPos(e);
+                const currentX = pos.x;
+                const currentY = pos.y;
+                
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(currentX, currentY);
+                ctx.stroke();
+                
+                lastX = currentX;
+                lastY = currentY;
+                
+                checkScratched();
+            }
+            
+            function stopDrawing(e) {
+                e.preventDefault();
+                isDrawing = false;
+            }
+            
+            function checkScratched() {
+                const imageData = ctx.getImageData(0, 0, width, height);
+                const data = imageData.data;
+                let transparentPixels = 0;
+                const totalPixels = data.length / 4;
+                
+                for (let i = 3; i < data.length; i += 4) {
+                    if (data[i] < 10) transparentPixels++;
+                }
+                
+                const percent = (transparentPixels / totalPixels) * 100;
+                
+                if (percent > 40) {
+                    revealPrize();
+                }
+            }
+            
+            function revealPrize() {
+                ctx.clearRect(0, 0, width, height);
+                hint.innerHTML = '🎉 ¡Premio descubierto! 🎉';
+                finalMsg.innerHTML = '<span style="font-size:22px;">🍾 ¡ENHORABUENA!</span><br>Has ganado un licor Paqui';
+                canvas.style.pointerEvents = 'none';
+            }
+            
+            function resetScratch() {
+                resizeCanvas();
+                hint.innerHTML = '👆 Usa el dedo para rascar la tarjeta';
+                finalMsg.innerHTML = 'Rasca la tarjeta para descubrir tu premio';
+                canvas.style.pointerEvents = 'auto';
+            }
+            
+            // Eventos táctiles
+            canvas.addEventListener('touchstart', startDrawing, { passive: false });
+            canvas.addEventListener('touchmove', draw, { passive: false });
+            canvas.addEventListener('touchend', stopDrawing);
+            canvas.addEventListener('touchcancel', stopDrawing);
+            
+            // Eventos ratón (por compatibilidad)
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; lastX = e.offsetX; lastY = e.offsetY; });
+            canvas.addEventListener('mousemove', (e) => { if (isDrawing) { ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); lastX = e.offsetX; lastY = e.offsetY; checkScratched(); } });
+            canvas.addEventListener('mouseup', () => { isDrawing = false; });
+            canvas.addEventListener('mouseleave', () => { isDrawing = false; });
+            
+            window.addEventListener('resize', () => {
+                if (rascaContainer.style.display === 'block') {
+                    resizeCanvas();
+                    resetScratch();
+                }
+            });
+            
+            // Inicializar pero no hacer resize hasta que se muestre
+            resetBtn.addEventListener('click', resetScratch);
+            
+            // Cuando se muestre el rasca, inicializar canvas
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.attributeName === 'style') {
+                        if (rascaContainer.style.display === 'block') {
+                            setTimeout(() => {
+                                resizeCanvas();
+                            }, 100);
+                        }
+                    }
+                });
+            });
+            
+            observer.observe(rascaContainer, { attributes: true });
+        })();
+    </script>
+</body>
+</html>
